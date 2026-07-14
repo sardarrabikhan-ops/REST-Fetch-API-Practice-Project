@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <ul>
+                <li>
+                    <a href=" {{ url_for('web.web_fruits.render_fruits') }}">Fruits(Page reload)</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('web.web_vegetables.render_vegetables') }}">Vegetables(Page reload)</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('api.api_fruits.get_all_fruits') }}">API Fruits</a>
+                </li>
+
+                <li>
+                    <a href="{{ url_for('api.api_vegetables.get_all_vegetables') }}">API Vegetables</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content">
+        <section class="messageContainer"></section>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Fruits{% endblock %}
+
+
+{% block content %}
+<div class="tableContainer" data-table-id="fruitsContainer">
+    <section class="searchContainer">
+        <input type="text" class="search nameInput" placeholder="Name">
+        <input type="text" class="search tasteInput" placeholder="Taste">
+        <input type="text" class="search locationInput" placeholder="Location">
+        <p class="results"></p>
+    </section>
+
+
+    <table class="table">
+        <caption>Fruits</caption>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Taste</th>
+                <th>Location</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody class="fruitsBody"></tbody>
+    </table>
+</div>
+
+<button class="createBtn button" id="createFruitBtn">Create new fruit</button>
+{% endblock %}
